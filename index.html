@@ -131,16 +131,17 @@
                 <div class="z-10 pointer-events-none">
                     <h2 class="text-[#00ff88] font-mono mb-4 text-sm md:text-base tracking-widest">KAUSTAV J. BORA</h2>
                     <h1 class="text-6xl md:text-8xl font-bold leading-tight mb-6">
-                        Intelligent<br>
-                        <span class="gradient-text">Software</span>
-                        <br>Developer
+                        Software<br>
+                        <span class="gradient-text">Developer</span>
+                        <!-- <br>Developer -->
                     </h1>
                     <p class="text-gray-400 text-lg max-w-lg mb-8 leading-relaxed">
                         Curious and driven ML enthusiast turning real-world problems into impactful solutions through intelligent systems and data.
                     </p>
-                    <button id="view-projects-button" class="pointer-events-auto inline-block px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-[#00ff88] hover:scale-[1.02] transition-all duration-300 shadow-xl">
+                    <!-- UPDATED: Changed from <button> to <a> tag to enable generic smooth scrolling -->
+                    <a href="#projects" id="view-projects-button" class="pointer-events-auto inline-block px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-[#00ff88] hover:scale-[1.02] transition-all duration-300 shadow-xl">
                         <i data-lucide="zap" class="inline-block w-4 h-4 mr-2"></i> VIEW PROJECTS
-                    </button>
+                    </a>
                 </div>
             </div>
         </section>
@@ -152,27 +153,48 @@
                 <div class="glass-card p-8 md:p-12 rounded-2xl z-10 border-white/10">
                     <h2 class="text-4xl font-bold mb-6">Bridging <span class="text-[#4f46e5]">Code & Intelligence</span></h2>
                     <p class="text-gray-300 mb-6 leading-relaxed">
-                        I specialize in the full lifecycle of building software—from robust backend engineering to designing intelligent AI/ML features. My passion lies in creating efficient, scalable applications that are powered by deep learning and data-driven insights. I thrive at the intersection of development and data science.
+                        I build end-to-end software systems that combine solid backend engineering with intelligent AI/ML capabilities. My work focuses on creating scalable, efficient applications powered by deep learning, data-driven insights, and modern deployment practices. I enjoy working at the intersection of software development, data science, and machine intelligence.
                     </p>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                        
+                        <!-- 1. Backend & Core -->
                         <div>
-                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="code" class="w-4 h-4 mr-2 text-[#00ff88]"></i> Development & Deployment</h3>
+                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="server" class="w-4 h-4 mr-2 text-[#00ff88]"></i> Backend & Core</h3>
                             <ul class="text-[#00ff88] font-mono text-sm space-y-1 pl-4 list-disc list-inside">
-                                <li>Python, C, SQL</li>
-                                <li>RESTful APIs (Flask)</li>
-                                <li>Git & GitHub</li>
-                                <li>AWS, GCP</li>
-                                <li>Docker</li>
+                                <li>Python, C</li>
+                                <li>RESTful APIs(Flask,FastAPI)</li>
+                                <li>SQL (NoSQL,MySQL)</li>
                             </ul>
                         </div>
+                        
+                        <!-- 2. DevOps & Cloud -->
                         <div>
-                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="cpu" class="w-4 h-4 mr-2 text-[#4f46e5]"></i> AI/ML & Data Science</h3>
+                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="cloud" class="w-4 h-4 mr-2 text-[#00ff88]"></i> DevOps & Cloud</h3>
+                            <ul class="text-[#00ff88] font-mono text-sm space-y-1 pl-4 list-disc list-inside">
+                                <li>Docker, Containerization</li>
+                                <li>AWS, GCP (Basics)</li>
+                                <li>Git & GitHub</li>
+                            </ul>
+                        </div>
+
+                        <!-- 3. Machine Learning -->
+                        <div>
+                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="database" class="w-4 h-4 mr-2 text-[#4f46e5]"></i> Machine Learning</h3>
                             <ul class="text-white font-mono text-sm space-y-1 pl-4 list-disc list-inside">
-                                <li>Deep Learning (CNN)</li>
-                                <li>NLP (LangChain, Preprocessing)</li>
-                                <li>Tensorflow, Scikit-Learn</li>
-                                <li>RAG Systems</li>
+                                <li>Scikit-Learn (Modeling)</li>
+                                <li>Data Preprocessing</li>
+                                <li>Collaborative Filtering</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 4. Deep Learning & NLP -->
+                        <div>
+                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="cpu" class="w-4 h-4 mr-2 text-[#4f46e5]"></i> Deep Learning & NLP</h3>
+                            <ul class="text-white font-mono text-sm space-y-1 pl-4 list-disc list-inside">
+                                <li>Tensorflow (CNNs)</li>
+                                <li>RAG Systems (LangChain)</li>
+                                <li>Computer Vision (OpenCV)</li>
                             </ul>
                         </div>
                     </div>
@@ -180,7 +202,7 @@
             </div>
         </section>
 
-        <!-- PROJECTS SECTION -->
+        <!-- PROJECTS SECTION (PROJECTS WRAPPED IN <a> TAGS) -->
         <section id="projects" class="section flex flex-col justify-center px-4 md:px-8 relative">
             <div class="max-w-7xl mx-auto w-full z-10 py-20">
                 <h2 class="text-4xl md:text-6xl font-bold mb-16 text-center">Featured <span class="text-[#00ff88]">Projects</span></h2>
@@ -188,7 +210,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     
                     <!-- Project Card 1: Real-time Emotion Detection -->
-                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20">
+                    <a href="https://github.com/Kaustav-JB/Emotion-Detect" target="_blank" rel="noopener noreferrer" 
+                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20 block">
                         <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-tr from-[#00ff88]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Real-time Predictions</div>
@@ -200,10 +223,11 @@
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Tensorflow</span>
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">OpenCV</span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Project Card 2: AI Chatbot (LangChain & Flask) -->
-                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20">
+                    <a href="https://github.com/Kaustav-JB/Langchain-Chatbot" target="_blank" rel="noopener noreferrer"
+                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20 block">
                         <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-tr from-[#4f46e5]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">RAG System</div>
@@ -215,10 +239,11 @@
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">FAISS</span>
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Flask</span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Project Card 3: Text & Image to 3D Model Generator -->
-                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-indigo-500 hover:shadow-lg hover:shadow-indigo-500/20">
+                    <a href="https://github.com/Kaustav-JB/3D-Model-Project" target="_blank" rel="noopener noreferrer"
+                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-indigo-500 hover:shadow-lg hover:shadow-indigo-500/20 block">
                         <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Point-E / TripoSR</div>
@@ -230,10 +255,11 @@
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">TripoSR</span>
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Gradio</span>
                         </div>
-                    </div>
+                    </a>
 
                     <!-- Project Card 4: Movie Recommendation System -->
-                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20">
+                    <a href="https://github.com/Kaustav-JB/movie-recommendation-system" target="_blank" rel="noopener noreferrer"
+                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20 block">
                         <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Collaborative Filtering</div>
@@ -245,10 +271,11 @@
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">KNNBasic</span>
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Collaborative Filtering</span>
                         </div>
-                    </div>
+                    </a>
                     
                     <!-- Project Card 5: Amazon Invoice Data Extractor -->
-                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/20">
+                    <a href="https://github.com/Kaustav-JB/Amazon-invoice-extractor" target="_blank" rel="noopener noreferrer"
+                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/20 block">
                         <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">PDF Parsing</div>
@@ -260,9 +287,9 @@
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Data Extraction</span>
                             <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Excel Export</span>
                         </div>
-                    </div>
+                    </a>
                     
-                    <!-- Placeholder for future projects (to keep grid consistent) -->
+                    <!-- Placeholder for future projects (keeping as div since it's not a live project yet) -->
                     <div class="glass-card p-6 rounded-xl border border-white/10 opacity-50 flex items-center justify-center h-full">
                         <div class="text-center text-gray-500">
                             <i data-lucide="sparkles" class="w-8 h-8 mx-auto mb-2"></i>
@@ -276,7 +303,7 @@
         <!-- CONTACT SECTION -->
         <section id="contact" class="section min-h-screen flex items-center justify-center px-4 md:px-8 relative">
             <div class="glass-card p-10 md:p-16 rounded-3xl max-w-2xl w-full text-center z-10 border border-[#00ff88]/30">
-                <h2 class="text-4xl font-bold mb-6">Let's Connect and <br><span class="text-[#00ff88]">Discuss Data</span></h2>
+                <h2 class="text-4xl font-bold mb-6">Let's Connect and <br><span class="text-[#00ff88]">Discuss Ideas</span></h2>
                 <p class="text-gray-300 mb-8">
                     I am always open to discussing new projects, learning opportunities, and collaboration.
                 </p>
@@ -291,12 +318,25 @@
                 </div>
             </div>
         </section>
+
+        <!-- COPYRIGHT FOOTER -->
+        <footer class="bg-transparent py-8 text-center border-t border-gray-800/50">
+            <div class="max-w-7xl mx-auto px-4 text-sm text-gray-500">
+                &copy; <span id="current-year"></span> Kaustav J. Bora. All rights reserved.
+                <span class="block mt-1 text-xs">Built with 🧠 and Three.js.</span>
+            </div>
+        </footer>
     </main>
 
     <script>
         // Get the Lucide icons rendered
         lucide.createIcons();
 
+        // ----------------------------------------------------------------------
+        // NEW: SET CURRENT YEAR IN FOOTER
+        // ----------------------------------------------------------------------
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
         // ----------------------------------------------------------------------
         // 3D SCENE SETUP AND ANIMATION
         // ----------------------------------------------------------------------
@@ -454,15 +494,27 @@
         };
 
         // ----------------------------------------------------------------------
-        // SMOOTH SCROLL HANDLER
+        // SMOOTH SCROLL HANDLER (Generalized for all #links)
         // ----------------------------------------------------------------------
 
-        const smoothScrollToProjects = () => {
-            const projectsSection = document.getElementById('projects');
-            if (projectsSection) {
-                projectsSection.scrollIntoView({
-                    behavior: 'smooth'
+        const handleSmoothScroll = (event) => {
+            event.preventDefault(); // Stop default jump behavior
+            const targetId = event.currentTarget.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start' // Scroll to the top of the section
                 });
+            }
+
+            // Check if the link is inside the mobile menu and close it
+            if (event.currentTarget.closest('#mobile-menu')) {
+                 // Close the menu slightly delayed for smoother experience
+                 setTimeout(() => {
+                    if (isMenuOpen) toggleMobileMenu();
+                 }, 300);
             }
         };
 
@@ -499,15 +551,8 @@
         };
 
         mobileMenuButton.addEventListener('click', toggleMobileMenu);
-
-        // Close menu on link click
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (isMenuOpen) {
-                    toggleMobileMenu();
-                }
-            });
-        });
+        
+        // Removed the old mobile menu closing loop, replaced by the logic in handleSmoothScroll
 
         // ----------------------------------------------------------------------
         // INITIALIZATION
@@ -517,12 +562,11 @@
             // Ensure icons are rendered for the initial state
             renderMenuIcon();
             
-            // Attach smooth scroll handler to the "View Projects" button
-            const projectsButton = document.getElementById('view-projects-button');
-            if (projectsButton) {
-                projectsButton.addEventListener('click', smoothScrollToProjects);
-            }
-
+            // ATTACH GENERIC SMOOTH SCROLL HANDLER TO ALL INTERNAL LINKS
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', handleSmoothScroll);
+            });
+            
             // Start the 3D experience
             initThree();
         }
