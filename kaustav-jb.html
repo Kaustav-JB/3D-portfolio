@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaustav J. Bora - Developer Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Load Three.js (for 3D scene) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Load GSAP (for scroll animations) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap');
+        
+        body {
+            overflow-x: hidden;
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #050505;
+            color: #fff;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #00ff88, #4f46e5); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section {
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+            min-height: 100vh;
+        }
+
+        /* Navigation link hover effect */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #00ff88;
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00ff88; }
+        
+        #canvas-container {
+            z-index: 0;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-[#050505] text-white">
+
+    <!-- Loader -->
+    <div id="loader" class="fixed inset-0 bg-black z-[9999] flex justify-center items-center transition-opacity duration-500">
+        <div class="text-2xl font-bold tracking-widest text-white animate-pulse">
+            INITIALIZING 3D WORLD...
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container" class="fixed inset-0">
+        <canvas id="three-canvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 glass-card border-b-0 rounded-none backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter">
+                KAUSTAV<span class="text-[#00ff88]">.ML</span>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-white p-2">
+                <!-- Icon will be inserted by JS -->
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-[#1a1a1a] shadow-lg transition-all duration-300 ease-in-out overflow-hidden max-h-0 opacity-0">
+            <a href="#home" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">Home</a>
+            <a href="#about" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">About</a>
+            <a href="#projects" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">Projects</a>
+            <a href="#contact" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+        <!-- HERO SECTION -->
+        <section id="home" class="section min-h-screen flex items-center justify-start pt-32 px-4 md:px-8 relative">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="z-10 pointer-events-none">
+                    <h2 class="text-[#00ff88] font-mono mb-4 text-sm md:text-base tracking-widest">KAUSTAV J. BORA</h2>
+                    <h1 class="text-6xl md:text-8xl font-bold leading-tight mb-6">
+                        Intelligent<br>
+                        <span class="gradient-text">Software</span>
+                        <br>Developer
+                    </h1>
+                    <p class="text-gray-400 text-lg max-w-lg mb-8 leading-relaxed">
+                        Curious and driven ML enthusiast turning real-world problems into impactful solutions through intelligent systems and data.
+                    </p>
+                    <button id="view-projects-button" class="pointer-events-auto inline-block px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-[#00ff88] hover:scale-[1.02] transition-all duration-300 shadow-xl">
+                        <i data-lucide="zap" class="inline-block w-4 h-4 mr-2"></i> VIEW PROJECTS
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section min-h-screen flex items-center justify-end px-4 md:px-8 relative">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div><!-- Spacer for 3D object on the left --></div>
+                <div class="glass-card p-8 md:p-12 rounded-2xl z-10 border-white/10">
+                    <h2 class="text-4xl font-bold mb-6">Bridging <span class="text-[#4f46e5]">Code & Intelligence</span></h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        I specialize in the full lifecycle of building software—from robust backend engineering to designing intelligent AI/ML features. My passion lies in creating efficient, scalable applications that are powered by deep learning and data-driven insights. I thrive at the intersection of development and data science.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                        <div>
+                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="code" class="w-4 h-4 mr-2 text-[#00ff88]"></i> Development & Deployment</h3>
+                            <ul class="text-[#00ff88] font-mono text-sm space-y-1 pl-4 list-disc list-inside">
+                                <li>Python, C, SQL</li>
+                                <li>RESTful APIs (Flask)</li>
+                                <li>Git & GitHub</li>
+                                <li>AWS, GCP</li>
+                                <li>Docker</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="cpu" class="w-4 h-4 mr-2 text-[#4f46e5]"></i> AI/ML & Data Science</h3>
+                            <ul class="text-white font-mono text-sm space-y-1 pl-4 list-disc list-inside">
+                                <li>Deep Learning (CNN)</li>
+                                <li>NLP (LangChain, Preprocessing)</li>
+                                <li>Tensorflow, Scikit-Learn</li>
+                                <li>RAG Systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section flex flex-col justify-center px-4 md:px-8 relative">
+            <div class="max-w-7xl mx-auto w-full z-10 py-20">
+                <h2 class="text-4xl md:text-6xl font-bold mb-16 text-center">Featured <span class="text-[#00ff88]">Projects</span></h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project Card 1: Real-time Emotion Detection -->
+                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20">
+                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[#00ff88]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Real-time Predictions</div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Real-time Emotion Detection</h3>
+                        <p class="text-gray-400 text-sm mb-4">CNN-based system for facial emotion recognition integrated with live webcam feed using OpenCV.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">CNN</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Tensorflow</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">OpenCV</span>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2: AI Chatbot (LangChain & Flask) -->
+                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20">
+                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[#4f46e5]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">RAG System</div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">AI Chatbot (LangChain & Flask)</h3>
+                        <p class="text-gray-400 text-sm mb-4">Custom RAG chatbot leveraging LangChain, FAISS vector search, and DeepSeek LLM via a Flask API.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">LangChain</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">FAISS</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Flask</span>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3: Text & Image to 3D Model Generator -->
+                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-indigo-500 hover:shadow-lg hover:shadow-indigo-500/20">
+                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Point-E / TripoSR</div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Text & Image to 3D Model Generator</h3>
+                        <p class="text-gray-400 text-sm mb-4">Unified pipeline using Point-E (Text-to-3D) and TripoSR (Image-to-3D) for generating OBJ/STL models.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Point-E</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">TripoSR</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Gradio</span>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4: Movie Recommendation System -->
+                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20">
+                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Collaborative Filtering</div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Movie Recommendation System</h3>
+                        <p class="text-gray-400 text-sm mb-4">Developed using user-based collaborative filtering (KNNBasic) on the MovieLens-100k dataset.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Scikit-Learn</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">KNNBasic</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Collaborative Filtering</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 5: Amazon Invoice Data Extractor -->
+                    <div class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/20">
+                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">PDF Parsing</div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Amazon Invoice Data Extractor</h3>
+                        <p class="text-gray-400 text-sm mb-4">Automated tool to extract structured data from Amazon invoice PDFs (taxes, order details) into an Excel file for reconciliation.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">PDF Parsing</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Data Extraction</span>
+                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Excel Export</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Placeholder for future projects (to keep grid consistent) -->
+                    <div class="glass-card p-6 rounded-xl border border-white/10 opacity-50 flex items-center justify-center h-full">
+                        <div class="text-center text-gray-500">
+                            <i data-lucide="sparkles" class="w-8 h-8 mx-auto mb-2"></i>
+                            <p class="text-sm font-bold">More Projects Coming Soon...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section min-h-screen flex items-center justify-center px-4 md:px-8 relative">
+            <div class="glass-card p-10 md:p-16 rounded-3xl max-w-2xl w-full text-center z-10 border border-[#00ff88]/30">
+                <h2 class="text-4xl font-bold mb-6">Let's Connect and <br><span class="text-[#00ff88]">Discuss Data</span></h2>
+                <p class="text-gray-300 mb-8">
+                    I am always open to discussing new projects, learning opportunities, and collaboration.
+                </p>
+                <a href="mailto:kaustav.bora112@gmail.com" class="inline-block px-10 py-4 bg-[#00ff88] text-black font-bold text-lg rounded-full hover:bg-white hover:scale-[1.02] transition-all duration-300 shadow-[0_0_20px_rgba(0,255,136,0.4)]">
+                    Email Me Directly
+                </a>
+                
+                <div class="flex justify-center gap-8 mt-12 text-gray-400">
+                    <a href="https://github.com/Kaustav-JB" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                    <a href="https://linkedin.com/in/kaustavjb" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+                    <a href="mailto:kaustav.bora112@gmail.com" class="hover:text-white transition-colors">Email</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Get the Lucide icons rendered
+        lucide.createIcons();
+
+        // ----------------------------------------------------------------------
+        // 3D SCENE SETUP AND ANIMATION
+        // ----------------------------------------------------------------------
+
+        let scene, camera, renderer, torusKnot, particlesMesh, frameId;
+        let mouseX = 0, mouseY = 0;
+        let targetX = 0, targetY = 0;
+        const canvas = document.getElementById('three-canvas');
+        const loader = document.getElementById('loader');
+
+        const initThree = () => {
+            // --- SCENE SETUP ---
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x050505, 0.002);
+            
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, canvas: canvas });
+            
+            const setRendererSize = () => {
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+                renderer.setPixelRatio(window.devicePixelRatio);
+            };
+            
+            setRendererSize();
+            window.addEventListener('resize', setRendererSize);
+
+            // --- OBJECTS: Torus Knot ---
+            const knotGeometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+            const knotMaterial = new THREE.MeshPhysicalMaterial({
+                color: new THREE.Color(0x00ff88),
+                metalness: 0.5,
+                roughness: 0.1,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.1,
+                wireframe: true
+            });
+            torusKnot = new THREE.Mesh(knotGeometry, knotMaterial);
+            scene.add(torusKnot);
+
+            // --- OBJECTS: Background Particles ---
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 2000;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 100;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.05,
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.8
+            });
+            particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // --- LIGHTING ---
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+
+            const coloredLight = new THREE.PointLight(0x00ff88, 2);
+            coloredLight.position.set(-5, -5, 5);
+            scene.add(coloredLight);
+
+            // --- INITIAL POSITIONING ---
+            camera.position.z = 30;
+            torusKnot.position.set(15, 0, 0);
+
+            // --- MOUSE INTERACTION STATE ---
+            const handleMouseMove = (event) => {
+                mouseX = (event.clientX - window.innerWidth / 2);
+                mouseY = (event.clientY - window.innerHeight / 2);
+            };
+            document.addEventListener('mousemove', handleMouseMove);
+            
+            // --- SCROLL ANIMATION (GSAP) ---
+            const indigoColor = new THREE.Color(0x4f46e5); 
+            const neonGreenColor = new THREE.Color(0x00ff88); 
+
+            if (window.gsap && window.ScrollTrigger) {
+                gsap.registerPlugin(ScrollTrigger);
+                
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: "body",
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: 1,
+                    }
+                });
+
+                // SECTION 1: HOME -> ABOUT (Move right to left, change color)
+                tl.to(torusKnot.position, { x: -15, y: 0, z: 0, duration: 1 }, 0); 
+                tl.to(knotMaterial.color, {
+                    r: indigoColor.r, 
+                    g: indigoColor.g, 
+                    b: indigoColor.b,
+                    duration: 1,
+                    onUpdate: () => knotMaterial.needsUpdate = true,
+                }, 0);
+
+                // SECTION 2: ABOUT -> PROJECTS (Center and push back, rotate)
+                tl.to(torusKnot.position, { x: 0, y: 0, z: -20, duration: 1 }, 1);
+                tl.to(torusKnot.rotation, { x: Math.PI * 2, y: Math.PI * 2, duration: 1 }, 1);
+                tl.to(knotMaterial.color, {
+                    r: neonGreenColor.r, 
+                    g: neonGreenColor.g, 
+                    b: neonGreenColor.b,
+                    duration: 1,
+                    onUpdate: () => knotMaterial.needsUpdate = true,
+                }, 1);
+
+                // SECTION 3: PROJECTS -> CONTACT (Shrink and move slightly forward)
+                // This section now spans across all remaining projects sections before contact
+                tl.to(torusKnot.scale, { x: 0.5, y: 0.5, z: 0.5, duration: 1 }, 2);
+                tl.to(torusKnot.position, { x: 0, y: 0, z: 10, duration: 1 }, 2);
+            }
+
+            // --- ANIMATION LOOP ---
+            const clock = new THREE.Clock();
+
+            const tick = () => {
+                const elapsedTime = clock.getElapsedTime();
+
+                // Smooth mouse movement for parallax effect
+                targetX = mouseX * 0.001;
+                targetY = mouseY * 0.001;
+
+                // Auto rotation (small constant rotation)
+                torusKnot.rotation.z += 0.005;
+
+                // Interactive rotation smoothing
+                torusKnot.rotation.y += 0.05 * (targetX - torusKnot.rotation.y);
+                torusKnot.rotation.x += 0.05 * (targetY - torusKnot.rotation.x);
+
+                // Particles rotation
+                particlesMesh.rotation.y = -elapsedTime * 0.02;
+                particlesMesh.rotation.x = elapsedTime * 0.01;
+
+                // Render
+                renderer.render(scene, camera);
+                frameId = window.requestAnimationFrame(tick);
+            };
+
+            // Start animation and hide loader
+            tick();
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+        };
+
+        // ----------------------------------------------------------------------
+        // SMOOTH SCROLL HANDLER
+        // ----------------------------------------------------------------------
+
+        const smoothScrollToProjects = () => {
+            const projectsSection = document.getElementById('projects');
+            if (projectsSection) {
+                projectsSection.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        };
+
+        // ----------------------------------------------------------------------
+        // MOBILE MENU TOGGLE
+        // ----------------------------------------------------------------------
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        const renderMenuIcon = () => {
+            mobileMenuButton.innerHTML = isMenuOpen 
+                ? '<i data-lucide="x" class="w-6 h-6"></i>' 
+                : '<i data-lucide="menu" class="w-6 h-6"></i>';
+            lucide.createIcons(); // Re-render icons after changing innerHTML
+        };
+
+        const toggleMobileMenu = () => {
+            isMenuOpen = !isMenuOpen;
+            renderMenuIcon();
+
+            if (isMenuOpen) {
+                mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+                mobileMenu.style.opacity = '1';
+                mobileMenu.style.paddingTop = '0.5rem';
+                mobileMenu.style.paddingBottom = '0.5rem';
+            } else {
+                mobileMenu.style.maxHeight = '0';
+                mobileMenu.style.opacity = '0';
+                mobileMenu.style.paddingTop = '0';
+                mobileMenu.style.paddingBottom = '0';
+            }
+        };
+
+        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+
+        // Close menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMenuOpen) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // ----------------------------------------------------------------------
+        // INITIALIZATION
+        // ----------------------------------------------------------------------
+
+        window.onload = function () {
+            // Ensure icons are rendered for the initial state
+            renderMenuIcon();
+            
+            // Attach smooth scroll handler to the "View Projects" button
+            const projectsButton = document.getElementById('view-projects-button');
+            if (projectsButton) {
+                projectsButton.addEventListener('click', smoothScrollToProjects);
+            }
+
+            // Start the 3D experience
+            initThree();
+        }
+        
+        // Cleanup function for when the canvas is closed (optional but good practice)
+        window.onbeforeunload = function() {
+            window.cancelAnimationFrame(frameId);
+            window.removeEventListener('resize', setRendererSize);
+            document.removeEventListener('mousemove', handleMouseMove);
+            if (window.ScrollTrigger) {
+                window.ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+            }
+            if (renderer) renderer.dispose();
+            if (scene) {
+                scene.traverse(obj => {
+                    if (obj.geometry) obj.geometry.dispose();
+                    if (obj.material) {
+                        if (Array.isArray(obj.material)) {
+                            obj.material.forEach(m => m.dispose());
+                        } else {
+                            obj.material.dispose();
+                        }
+                    }
+                });
+            }
+        };
+    </script>
+</body>
+</html>
