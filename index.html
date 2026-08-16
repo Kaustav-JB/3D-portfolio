@@ -1,672 +1,695 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaustav J. Bora - Developer Portfolio</title>
-    <!-- Favicon using a Brain emoji for thematic alignment -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Load Three.js (for 3D scene) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Load GSAP (for scroll animations) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Kaustav J. Bora — Software Engineer building useful AI-powered products and reliable web systems." />
+    <title>Kaustav J. Bora — Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet" />
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap');
-        
-        body {
-            overflow-x: hidden;
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #050505;
-            color: #fff;
+        :root {
+            --ink: #11110f;
+            --muted: #626159;
+            --paper: #f4f1e8;
+            --card: #fffdf7;
+            --acid: #d7ff3f;
+            --orange: #ff7145;
+            --line: #d8d4c8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
             scroll-behavior: smooth;
         }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: Manrope, sans-serif;
+            line-height: 1.55;
         }
 
-        .gradient-text {
-            background: linear-gradient(to right, #00ff88, #4f46e5); 
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        .section {
-            padding-top: 8rem;
-            padding-bottom: 8rem;
-            min-height: 100vh;
+        .shell {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
         }
 
-        /* Navigation link hover effect */
-        .nav-link {
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: #00ff88;
-            transition: all 0.3s ease-in-out;
-        }
-        .nav-link:hover::after {
-            width: 100%;
+        .eyebrow {
+            font: 500 .72rem/1.3 "DM Mono", monospace;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            color: #59584f;
+            display: flex;
+            align-items: center;
+            gap: 10px
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #00ff88; }
-        
-        #canvas-container {
-            z-index: 0;
-            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+        .eyebrow:before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: currentColor
         }
-        canvas {
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(244, 241, 232, .91);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        nav {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px
+        }
+
+        .brand {
+            font: 800 1.05rem/1 Manrope, sans-serif;
+            letter-spacing: -.06em
+        }
+
+        .brand i {
+            font: 600 1rem Playfair Display, serif;
+            letter-spacing: 0
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font: 500 .73rem "DM Mono", monospace;
+            text-transform: uppercase
+        }
+
+        .nav-links a {
+            border-bottom: 1px solid transparent;
+            padding: 6px 0
+        }
+
+        .nav-links a:hover {
+            border-color: var(--ink)
+        }
+
+        .hero {
+            padding: 58px 0 76px;
+            display: grid;
+            grid-template-columns: 1.35fr .65fr;
+            gap: 50px;
+            min-height: calc(100vh - 72px);
+            align-items: end
+        }
+
+        h1 {
+            max-width: 850px;
+            margin: 19px 0 24px;
+            font-size: clamp(3.65rem, 9vw, 8.2rem);
+            letter-spacing: -.085em;
+            line-height: .88;
+            font-weight: 800
+        }
+
+        h1 em {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            letter-spacing: -.075em
+        }
+
+        .hero-copy {
+            max-width: 610px;
+            margin: 0;
+            font-size: clamp(1rem, 1.6vw, 1.25rem);
+            color: #45443d
+        }
+
+        .hero-aside {
+            align-self: stretch;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border-left: 1px solid var(--line);
+            padding-left: 30px
+        }
+
+        .availability {
+            background: var(--acid);
+            border: 1px solid var(--ink);
+            padding: 17px;
+            font: 500 .72rem/1.45 "DM Mono", monospace;
+            text-transform: uppercase
+        }
+
+        .availability b {
             display: block;
-            width: 100%;
-            height: 100%;
+            margin-top: 4px;
+            font-size: .8rem
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 36px
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 17px;
+            border: 1px solid var(--ink);
+            font: 500 .75rem "DM Mono", monospace;
+            text-transform: uppercase;
+            transition: .2s ease
+        }
+
+        .button:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 4px 4px 0 var(--ink)
+        }
+
+        .button.dark {
+            color: var(--card);
+            background: var(--ink)
+        }
+
+        .ticker {
+            border-block: 1px solid var(--ink);
+            overflow: hidden;
+            background: var(--orange);
+            white-space: nowrap
+        }
+
+        .ticker p {
+            display: inline-block;
+            margin: 0;
+            padding: 13px 0;
+            font: 500 .75rem "DM Mono", monospace;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            animation: slide 25s linear infinite
+        }
+
+        @keyframes slide {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        section {
+            padding: 108px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 25px;
+            margin-bottom: 42px
+        }
+
+        h2 {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(2.3rem, 5vw, 4.7rem);
+            letter-spacing: -.075em;
+            line-height: .98
+        }
+
+        .intro {
+            max-width: 680px;
+            margin: 24px 0 0;
+            font-size: 1.1rem;
+            color: var(--muted)
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 18px
+        }
+
+        .project {
+            position: relative;
+            min-height: 340px;
+            padding: 25px;
+            background: var(--card);
+            border: 1px solid var(--ink);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform .25s ease, box-shadow .25s ease
+        }
+
+        .project:hover {
+            transform: translateY(-6px);
+            box-shadow: 8px 8px 0 var(--ink)
+        }
+
+        .project.featured {
+            grid-column: span 7;
+            background: var(--ink);
+            color: #fffdf7
+        }
+
+        .project.secondary {
+            grid-column: span 5
+        }
+
+        .project.third {
+            grid-column: span 5;
+            background: var(--acid)
+        }
+
+        .project.fourth {
+            grid-column: span 7
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start
+        }
+
+        .project-index {
+            font: 500 .72rem "DM Mono", monospace;
+            opacity: .72
+        }
+
+        .project-arrow {
+            width: 32px;
+            height: 32px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+            transition: .2s
+        }
+
+        .project:hover .project-arrow {
+            background: var(--orange);
+            color: var(--ink);
+            border-color: var(--orange);
+            transform: rotate(-45deg)
+        }
+
+        h3 {
+            margin: 0;
+            font-size: clamp(1.65rem, 3vw, 2.7rem);
+            letter-spacing: -.065em;
+            line-height: 1
+        }
+
+        .project p {
+            max-width: 530px;
+            margin: 13px 0 0;
+            font-size: .94rem;
+            opacity: .78
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 24px
+        }
+
+        .tag {
+            border: 1px solid currentColor;
+            padding: 5px 8px;
+            font: 500 .63rem "DM Mono", monospace;
+            text-transform: uppercase;
+            opacity: .8
+        }
+
+        .experience {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 25px
+        }
+
+        .role {
+            border-top: 2px solid var(--ink);
+            padding-top: 18px
+        }
+
+        .role-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            font: 500 .75rem "DM Mono", monospace;
+            text-transform: uppercase
+        }
+
+        .role h3 {
+            margin: 25px 0 15px;
+            font-size: 2rem
+        }
+
+        .role ul {
+            margin: 0;
+            padding-left: 19px;
+            max-width: 760px;
+            color: var(--muted)
+        }
+
+        .role li+li {
+            margin-top: 8px
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: 220px repeat(3, 1fr);
+            border-top: 1px solid var(--ink)
+        }
+
+        .skill-group {
+            padding: 20px;
+            border-right: 1px solid var(--line);
+            min-height: 165px
+        }
+
+        .skill-group:first-child {
+            padding-left: 0
+        }
+
+        .skill-group h3 {
+            font-size: 1.05rem;
+            margin-bottom: 11px
+        }
+
+        .skill-group p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        .contact {
+            padding: 112px 0 28px;
+            background: var(--ink);
+            color: #fffdf7
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 50px;
+            align-items: end
+        }
+
+        .contact h2 {
+            font-size: clamp(3rem, 7vw, 6.7rem)
+        }
+
+        .contact em {
+            color: var(--acid)
+        }
+
+        .contact .button {
+            color: var(--ink);
+            background: var(--acid);
+            border-color: var(--acid)
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 68px 0 25px;
+            color: #a4a39b;
+            font: 500 .68rem "DM Mono", monospace;
+            text-transform: uppercase
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px
+        }
+
+        @media(max-width:720px) {
+            .shell {
+                width: min(100% - 28px, 1180px)
+            }
+
+            .nav-links {
+                gap: 13px;
+                font-size: .65rem
+            }
+
+            .nav-links a:nth-child(2),
+            .nav-links a:nth-child(3) {
+                display: none
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 42px 0 56px;
+                min-height: auto
+            }
+
+            .hero-aside {
+                border-left: 0;
+                padding-left: 0;
+                align-self: auto
+            }
+
+            .section-head,
+            .experience {
+                grid-template-columns: 1fr;
+                gap: 14px
+            }
+
+            section {
+                padding: 75px 0
+            }
+
+            .project.featured,
+            .project.secondary,
+            .project.third,
+            .project.fourth {
+                grid-column: span 12;
+                min-height: 285px
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+                border-top: 0
+            }
+
+            .skill-group,
+            .skill-group:first-child {
+                border-top: 1px solid var(--line);
+                border-right: 0;
+                padding: 18px 0;
+                min-height: auto
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px
+            }
+
+            .footer {
+                flex-direction: column;
+                padding-top: 58px
+            }
         }
     </style>
 </head>
-<body class="bg-[#050505] text-white">
 
-    <!-- Loader -->
-    <div id="loader" class="fixed inset-0 bg-black z-[9999] flex justify-center items-center transition-opacity duration-500">
-        <div class="text-2xl font-bold tracking-widest text-white animate-pulse">
-            INITIALIZING 3D WORLD...
-        </div>
-    </div>
-
-    <!-- 3D Canvas Container -->
-    <div id="canvas-container" class="fixed inset-0">
-        <canvas id="three-canvas"></canvas>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 glass-card border-b-0 rounded-none backdrop-blur-md">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="text-2xl font-bold tracking-tighter">
-                KAUSTAV<span class="text-[#00ff88]">.ML</span>
+<body>
+    <header>
+        <nav class="shell"><a class="brand" href="#top">KAUSTAV <i>J. Bora</i></a>
+            <div class="nav-links"><a href="#work">Work</a><a href="#experience">Experience</a><a
+                    href="#about">Toolkit</a><a href="#contact">Let's talk ↗</a></div>
+        </nav>
+    </header>
+    <main id="top">
+        <div class="shell hero">
+            <div><span class="eyebrow">Software Engineer · Bengaluru, India</span>
+                <h1>Building software with <em>useful</em> intelligence.</h1>
+                <p class="hero-copy">I turn practical problems into thoughtful web products—combining full-stack
+                    engineering, computer vision, and AI systems that are designed to be used.</p>
+                <div class="actions"><a class="button dark" href="#work">Explore selected work <span>↓</span></a><a
+                        class="button" href="https://github.com/Kaustav-JB" target="_blank" rel="noreferrer">GitHub
+                        <span>↗</span></a></div>
             </div>
-            
-            <!-- Desktop Nav -->
-            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="md:hidden text-white p-2">
-                <!-- Icon will be inserted by JS -->
-            </button>
+            <aside class="hero-aside">
+                <div class="availability"><span>Currently</span><b>Software Engineer<br>Indithrive Infratech</b></div>
+            </aside>
         </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-[#1a1a1a] shadow-lg transition-all duration-300 ease-in-out overflow-hidden max-h-0 opacity-0">
-            <a href="#home" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">Home</a>
-            <a href="#about" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">About</a>
-            <a href="#projects" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">Projects</a>
-            <a href="#experience" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">Experience</a>
-            <a href="#contact" class="block px-6 py-3 text-lg text-white hover:bg-gray-800 transition-colors">Contact</a>
+        <div class="ticker">
+            <p>Full-stack systems ✦ Applied AI ✦ FastAPI &amp; Python ✦ Computer vision ✦ Product-minded engineering ✦
+                &nbsp; Full-stack systems ✦ Applied AI ✦ FastAPI &amp; Python ✦ Computer vision ✦ Product-minded
+                engineering ✦ &nbsp;</p>
         </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="relative z-10">
-        <!-- HERO SECTION -->
-        <section id="home" class="section min-h-screen flex items-center justify-start pt-32 px-4 md:px-8 relative">
-            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div class="z-10 pointer-events-none">
-                    <h2 class="text-[#00ff88] font-mono mb-4 text-sm md:text-base tracking-widest">KAUSTAV J. BORA</h2>
-                    <h1 class="text-6xl md:text-8xl font-bold leading-tight mb-6">
-                        Software<br>
-                        <span class="gradient-text">Developer</span>
-                        <!-- <br>Developer -->
-                    </h1>
-                    <p class="text-gray-400 text-lg max-w-lg mb-8 leading-relaxed">
-                        Curious and driven ML enthusiast turning real-world problems into impactful solutions through intelligent systems and data.
-                    </p>
-                    <!-- Link tag for smooth scrolling to projects -->
-                    <a href="#projects" id="view-projects-button" class="pointer-events-auto inline-block px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-[#00ff88] hover:scale-[1.02] transition-all duration-300 shadow-xl">
-                        <i data-lucide="zap" class="inline-block w-4 h-4 mr-2"></i> VIEW PROJECTS
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABOUT SECTION -->
-        <section id="about" class="section min-h-screen flex items-center justify-end px-4 md:px-8 relative">
-            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div><!-- Spacer for 3D object on the left --></div>
-                <div class="glass-card p-8 md:p-12 rounded-2xl z-10 border-white/10">
-                    <h2 class="text-4xl font-bold mb-6">Bridging <span class="text-[#4f46e5]">Code & Intelligence</span></h2>
-                    <p class="text-gray-300 mb-6 leading-relaxed">
-                        I build end-to-end software systems that combine solid backend engineering with intelligent AI/ML capabilities. My work focuses on creating scalable, efficient applications powered by deep learning, data-driven insights, and modern deployment practices. I enjoy working at the intersection of software development, data science, and machine intelligence.
-                    </p>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
-                        
-                        <!-- 1. Backend & Core -->
-                        <div>
-                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="server" class="w-4 h-4 mr-2 text-[#00ff88]"></i> Backend & Core</h3>
-                            <ul class="text-[#00ff88] font-mono text-sm space-y-1 pl-4 list-disc list-inside">
-                                <li>Python, C</li>
-                                <li>RESTful APIs(Flask,FastAPI)</li>
-                                <li>SQL (NoSQL,MySQL)</li>
-                            </ul>
-                        </div>
-                        
-                        <!-- 2. DevOps & Cloud -->
-                        <div>
-                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="cloud" class="w-4 h-4 mr-2 text-[#00ff88]"></i> DevOps & Cloud</h3>
-                            <ul class="text-[#00ff88] font-mono text-sm space-y-1 pl-4 list-disc list-inside">
-                                <li>Docker, Containerization</li>
-                                <li>AWS, GCP (Basics)</li>
-                                <li>Git & GitHub</li>
-                            </ul>
-                        </div>
-
-                        <!-- 3. Machine Learning -->
-                        <div>
-                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="database" class="w-4 h-4 mr-2 text-[#4f46e5]"></i> Machine Learning</h3>
-                            <ul class="text-white font-mono text-sm space-y-1 pl-4 list-disc list-inside">
-                                <li>Scikit-Learn (Modeling)</li>
-                                <li>Data Preprocessing</li>
-                                <li>Collaborative Filtering</li>
-                            </ul>
-                        </div>
-                        
-                        <!-- 4. Deep Learning & NLP -->
-                        <div>
-                            <h3 class="text-sm text-gray-500 uppercase mb-2 flex items-center"><i data-lucide="cpu" class="w-4 h-4 mr-2 text-[#4f46e5]"></i> Deep Learning & NLP</h3>
-                            <ul class="text-white font-mono text-sm space-y-1 pl-4 list-disc list-inside">
-                                <li>Tensorflow (CNNs)</li>
-                                <li>RAG Systems (LangChain)</li>
-                                <li>Computer Vision (OpenCV)</li>
-                            </ul>
-                        </div>
+        <section id="work">
+            <div class="shell">
+                <div class="section-head"><span class="eyebrow">01 / Selected work</span>
+                    <div>
+                        <h2>Projects that bridge models, APIs, and real workflows.</h2>
+                        <p class="intro">The work below puts the engineering story first: systems with interfaces,
+                            repeatable pipelines, and a clear user outcome.</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS SECTION (PROJECTS WRAPPED IN <a> TAGS) -->
-        <section id="projects" class="section flex flex-col justify-center px-4 md:px-8 relative">
-            <div class="max-w-7xl mx-auto w-full z-10 py-20">
-                <h2 class="text-4xl md:text-6xl font-bold mb-16 text-center">Featured <span class="text-[#00ff88]">Projects</span></h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    
-                    <!-- Project Card 1: Real-time Emotion Detection -->
-                    <a href="https://github.com/Kaustav-JB/Emotion-Detect" target="_blank" rel="noopener noreferrer" 
-                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20 block">
-                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
-                            <div class="absolute inset-0 bg-gradient-to-tr from-[#00ff88]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Real-time Predictions</div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Real-time Emotion Detection</h3>
-                        <p class="text-gray-400 text-sm mb-4">CNN-based system for facial emotion recognition integrated with live webcam feed using OpenCV.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">CNN</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Tensorflow</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">OpenCV</span>
+                <div class="project-grid">
+                    <a class="project featured" href="https://github.com/Kaustav-JB/llm-ocr" target="_blank"
+                        rel="noreferrer">
+                        <div class="project-top"><span class="project-index">01 — AI QUALITY WORKFLOW</span><span
+                                class="project-arrow">↗</span></div>
+                        <div>
+                            <h3>Site Photo QA</h3>
+                            <p>A construction-photo compliance auditor that uses Gemini Vision to review clarity,
+                                framing, obstructions, vehicle plates, and document legibility—then returns a
+                                structured, actionable report.</p>
+                            <div class="tags"><span class="tag">FastAPI</span><span class="tag">Gemini
+                                    Vision</span><span class="tag">Python</span><span class="tag">Responsive UI</span>
+                            </div>
                         </div>
                     </a>
-
-                    <!-- Project Card 2: AI Chatbot (LangChain & Flask) -->
-                    <a href="https://github.com/Kaustav-JB/Langchain-Chatbot" target="_blank" rel="noopener noreferrer"
-                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20 block">
-                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
-                            <div class="absolute inset-0 bg-gradient-to-tr from-[#4f46e5]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">RAG System</div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">AI Chatbot (LangChain & Flask)</h3>
-                        <p class="text-gray-400 text-sm mb-4">Custom RAG chatbot leveraging LangChain, FAISS vector search, and DeepSeek LLM via a Flask API.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">LangChain</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">FAISS</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Flask</span>
+                    <a class="project secondary" href="https://github.com/Kaustav-JB/pashuswasth-ai" target="_blank"
+                        rel="noreferrer">
+                        <div class="project-top"><span class="project-index">02 — HEALTH INTELLIGENCE</span><span
+                                class="project-arrow">↗</span></div>
+                        <div>
+                            <h3>PashuSwasth AI</h3>
+                            <p>Acoustic health monitoring for poultry that analyzes vocalizations and produces a fast
+                                health assessment with risk-oriented feedback.</p>
+                            <div class="tags"><span class="tag">Deep Learning</span><span class="tag">Audio
+                                    Processing</span><span class="tag">AI UX</span></div>
                         </div>
                     </a>
-
-                    <!-- Project Card 3: Text & Image to 3D Model Generator -->
-                    <a href="https://github.com/Kaustav-JB/3D-Model-Project" target="_blank" rel="noopener noreferrer"
-                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-indigo-500 hover:shadow-lg hover:shadow-indigo-500/20 block">
-                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
-                            <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Point-E / TripoSR</div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Text & Image to 3D Model Generator</h3>
-                        <p class="text-gray-400 text-sm mb-4">Unified pipeline using Point-E (Text-to-3D) and TripoSR (Image-to-3D) for generating OBJ/STL models.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Point-E</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">TripoSR</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Gradio</span>
+                    <a class="project third" href="https://github.com/Kaustav-JB/Player-reidentification"
+                        target="_blank" rel="noreferrer">
+                        <div class="project-top"><span class="project-index">03 — VIDEO ANALYTICS</span><span
+                                class="project-arrow">↗</span></div>
+                        <div>
+                            <h3>Player Re-Identification</h3>
+                            <p>Sports-video pipeline that detects, tracks, and retains player identities across
+                                frames—even through moderate occlusion.</p>
+                            <div class="tags"><span class="tag">YOLOv11</span><span class="tag">Deep SORT</span><span
+                                    class="tag">OpenCV</span></div>
                         </div>
                     </a>
-
-                    <!-- Project Card 4: Movie Recommendation System -->
-                    <a href="https://github.com/Kaustav-JB/movie-recommendation-system" target="_blank" rel="noopener noreferrer"
-                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-[#00ff88] hover:shadow-lg hover:shadow-[#00ff88]/20 block">
-                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
-                            <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">Collaborative Filtering</div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Movie Recommendation System</h3>
-                        <p class="text-gray-400 text-sm mb-4">Developed using user-based collaborative filtering (KNNBasic) on the MovieLens-100k dataset.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Scikit-Learn</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">KNNBasic</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Collaborative Filtering</span>
+                    <a class="project fourth" href="https://github.com/Kaustav-JB/Langchain-Chatbot" target="_blank"
+                        rel="noreferrer">
+                        <div class="project-top"><span class="project-index">04 — RETRIEVAL SYSTEM</span><span
+                                class="project-arrow">↗</span></div>
+                        <div>
+                            <h3>Course Discovery Chatbot</h3>
+                            <p>A retrieval-augmented chatbot that scrapes course data, creates semantic embeddings, and
+                                serves contextual answers through a Flask REST API.</p>
+                            <div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span
+                                    class="tag">DeepSeek API</span><span class="tag">Flask</span></div>
                         </div>
                     </a>
-                    
-                    <!-- Project Card 5: Amazon Invoice Data Extractor -->
-                    <a href="https://github.com/Kaustav-JB/Amazon-invoice-extractor" target="_blank" rel="noopener noreferrer"
-                       class="glass-card p-6 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer group hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/20 block">
-                        <div class="h-48 bg-gray-800/50 rounded-lg mb-4 overflow-hidden relative">
-                            <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                            <div class="w-full h-full flex items-center justify-center text-gray-600 font-mono text-sm">PDF Parsing</div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2">Amazon Invoice Data Extractor</h3>
-                        <p class="text-gray-400 text-sm mb-4">Automated tool to extract structured data from Amazon invoice PDFs (taxes, order details) into an Excel file for reconciliation.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">PDF Parsing</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Data Extraction</span>
-                            <span class="px-3 py-1 text-xs border border-white/20 rounded-full bg-white/5 text-gray-300">Excel Export</span>
-                        </div>
-                    </a>
-                    
-                    <!-- Placeholder for future projects (keeping as div since it's not a live project yet) -->
-                    <div class="glass-card p-6 rounded-xl border border-white/10 opacity-50 flex items-center justify-center h-full">
-                        <div class="text-center text-gray-500">
-                            <i data-lucide="sparkles" class="w-8 h-8 mx-auto mb-2"></i>
-                            <p class="text-sm font-bold">More Projects Coming Soon...</p>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
-
-        <!-- NEW WORK EXPERIENCE SECTION -->
-        <section id="experience" class="section flex flex-col justify-center px-4 md:px-8 relative">
-            <div class="max-w-5xl mx-auto w-full z-10">
-                <h2 class="text-4xl md:text-6xl font-bold mb-16 text-center">Work <span class="text-[#00ff88]">Experience</span></h2>
-                
-                <div class="space-y-8">
-                    
-                    <!-- Experience Item 1 -->
-                    <div class="glass-card p-8 rounded-2xl border border-white/10 relative overflow-hidden group hover:border-[#a855f7] transition-all duration-300">
-                        <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#00ff88] to-[#4f46e5]"></div>
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                            <div>
-                                <h3 class="text-2xl font-bold text-white group-hover:text-[#00ff88] transition-colors">Software Engineer</h3>
-                                <div class="flex items-center gap-2 mt-2">
-                                    <span class="text-gray-400 font-mono">Indithrive Infratech Pvt. Ltd.</span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-                                    <span class="text-gray-400 text-sm">Bengaluru, India</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="px-3 py-1 rounded-full bg-[#00ff88]/10 text-[#00ff88] text-xs font-bold border border-[#00ff88]/20 uppercase tracking-wider">Current</span>
-                                <span class="text-gray-400 font-mono text-sm">Aug 2025 - Present</span>
-                            </div>
-                        </div>
-                        <ul class="space-y-3 text-gray-300 text-sm md:text-base leading-relaxed list-disc list-outside ml-5">
-                            <li>Managing and scaling a dynamic web application to enhance user experience and optimize performance.</li>
-                            <li>Applying full stack development expertise to integrate front-end and back-end solutions, improving overall system efficiency.</li>
-                            <li>Collaborating continuously with cross-functional teams to drive innovation, maintain quality standards, and deliver impactful solutions.</li>
+        <section id="experience">
+            <div class="shell">
+                <div class="experience"><span class="eyebrow">02 / Experience</span>
+                    <article class="role">
+                        <div class="role-meta"><span>Indithrive Infratech Pvt. Ltd. · Bengaluru</span><span>Aug 2025 —
+                                Present</span></div>
+                        <h3>Software Engineer</h3>
+                        <ul>
+                            <li>Building and maintaining a full-stack Laravel application, working across backend logic and front-end integration with a focus on performance and reliability</li>
+                            <li>Designing and operating a fully AWS-managed CI/CD pipeline to automate deployment workflows.</li>
+                            <li>Setting up and maintaining an AWS-hosted server environment to ensure secure, stable, and scalable application delivery.</li>
+                            <li>Testing and debugging web and mobile applications to ensure consistent functionality across platforms.</li>
+                            <li>Collaborating with cross-functional teams to deliver maintainable, high-quality software solutions.</li>
                         </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="legacy-toolkit" hidden>
+            <div class="shell">
+                <div class="section-head"><span class="eyebrow">03 / Toolkit</span>
+                    <div>
+                        <h2>Enough range to own the path from interface to intelligence.</h2>
                     </div>
-
-                    <!-- Experience Item 2
-                    <div class="glass-card p-8 rounded-2xl border border-white/10 relative overflow-hidden group hover:border-[#a855f7] transition-all duration-300">
-                        <div class="absolute top-0 left-0 w-1 h-full bg-gray-700 group-hover:bg-[#a855f7] transition-colors duration-300"></div>
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                            <div>
-                                <h3 class="text-2xl font-bold text-white group-hover:text-[#a855f7] transition-colors">Software Developer Intern</h3>
-                                <div class="flex items-center gap-2 mt-2">
-                                    <span class="text-gray-400 font-mono">Software Solutions Ltd.</span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>
-                                    <span class="text-gray-400 text-sm">Remote</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-gray-400 font-mono text-sm">Jun 2023 - Dec 2023</span>
-                            </div>
-                        </div>
-                        <ul class="space-y-3 text-gray-300 text-sm md:text-base leading-relaxed list-disc list-outside ml-5">
-                            <li>Assisted in the development of a full-stack web application using React and Node.js.</li>
-                            <li>Implemented responsive UI components ensuring cross-browser compatibility and mobile responsiveness.</li>
-                            <li>Participated in code reviews and daily stand-ups, gaining experience in Agile development methodologies.</li>
-                        </ul>
-                    </div> -->
-
+                </div>
+                <div class="skills"><span class="eyebrow">Core capabilities</span>
+                    <div class="skill-group">
+                        <h3>Application engineering</h3>
+                        <p>Python · JavaScript · REST APIs · FastAPI · Flask · SQL · Git/GitHub</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>AI &amp; data</h3>
+                        <p>LLM applications · RAG · LangChain · Computer Vision · TensorFlow · Scikit-learn</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Delivery</h3>
+                        <p>Docker · AWS/GCP foundations · responsive UI · API integration · performance-minded iteration
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
-
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="section min-h-screen flex items-center justify-center px-4 md:px-8 relative">
-            <div class="glass-card p-10 md:p-16 rounded-3xl max-w-2xl w-full text-center z-10 border border-[#00ff88]/30">
-                <h2 class="text-4xl font-bold mb-6">Let's Connect and <br><span class="text-[#00ff88]">Discuss Ideas</span></h2>
-                <p class="text-gray-300 mb-8">
-                    I am always open to discussing new projects, learning opportunities, and collaboration.
-                </p>
-                <a href="mailto:kaustav.bora112@gmail.com" class="inline-block px-10 py-4 bg-[#00ff88] text-black font-bold text-lg rounded-full hover:bg-white hover:scale-[1.02] transition-all duration-300 shadow-[0_0_20px_rgba(0,255,136,0.4)]">
-                    Email Me Directly
-                </a>
-                
-                <div class="flex justify-center gap-8 mt-12 text-gray-400">
-                    <a href="https://github.com/Kaustav-JB" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
-                    <a href="https://linkedin.com/in/kaustavjb" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+        <section id="about">
+            <div class="shell">
+                <div class="section-head"><span class="eyebrow">03 / Toolkit</span>
+                    <div>
+                        <h2>Production backend systems, cloud delivery, and applied AI.</h2>
+                    </div>
+                </div>
+                <div class="skills"><span class="eyebrow">Resume toolkit</span>
+                    <div class="skill-group">
+                        <h3>Languages &amp; backend</h3>
+                        <p>Python · PHP · JavaScript · SQL · Laravel · Flask · REST APIs · Nginx · MySQL</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Cloud &amp; delivery</h3>
+                        <p>AWS EC2 · RDS · S3 · SageMaker · Bedrock · GitHub Actions · CodeDeploy · Docker · Linux</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Applied AI</h3>
+                        <p>TensorFlow · Scikit-learn · OpenCV · LangChain · FAISS · NLP · LLM APIs</p>
+                    </div>
                 </div>
             </div>
         </section>
-
-        <!-- COPYRIGHT FOOTER -->
-        <footer class="bg-transparent py-8 text-center border-t border-gray-800/50">
-            <div class="max-w-7xl mx-auto px-4 text-sm text-gray-500">
-                &copy; <span id="current-year"></span> Kaustav J. Bora. All rights reserved.
-                <span class="block mt-1 text-xs">Built with 🧠 and Three.js.</span>
+        <section class="contact" id="contact">
+            <div class="shell">
+                <div class="contact-grid">
+                    <div><span class="eyebrow" style="color:#a4a39b">04 / Contact</span>
+                        <h2>Have a useful problem?<br><em>Let’s build it.</em></h2>
+                    </div><a class="button" href="mailto:kaustav.bora112@gmail.com">Start a conversation
+                        <span>↗</span></a>
+                </div>
+                <footer class="footer"><span>© <span id="year"></span> Kaustav J. Bora</span>
+                    <div class="footer-links"><a href="https://github.com/Kaustav-JB" target="_blank"
+                            rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/kaustavjb" target="_blank"
+                            rel="noreferrer">LinkedIn ↗</a></div>
+                </footer>
             </div>
-        </footer>
+        </section>
     </main>
-
-    <script>
-        // Get the Lucide icons rendered
-        lucide.createIcons();
-
-        // ----------------------------------------------------------------------
-        // NEW: SET CURRENT YEAR IN FOOTER
-        // ----------------------------------------------------------------------
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-        
-        // ----------------------------------------------------------------------
-        // 3D SCENE SETUP AND ANIMATION
-        // ----------------------------------------------------------------------
-
-        let scene, camera, renderer, torusKnot, particlesMesh, frameId;
-        let mouseX = 0, mouseY = 0;
-        let targetX = 0, targetY = 0;
-        const canvas = document.getElementById('three-canvas');
-        const loader = document.getElementById('loader');
-
-        const initThree = () => {
-            // --- SCENE SETUP ---
-            scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x050505, 0.002);
-            
-            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, canvas: canvas });
-            
-            const setRendererSize = () => {
-                const width = window.innerWidth;
-                const height = window.innerHeight;
-                camera.aspect = width / height;
-                camera.updateProjectionMatrix();
-                renderer.setSize(width, height);
-                renderer.setPixelRatio(window.devicePixelRatio);
-            };
-            
-            setRendererSize();
-            window.addEventListener('resize', setRendererSize);
-
-            // --- OBJECTS: Torus Knot ---
-            const knotGeometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
-            const knotMaterial = new THREE.MeshPhysicalMaterial({
-                color: new THREE.Color(0x00ff88),
-                metalness: 0.5,
-                roughness: 0.1,
-                clearcoat: 1.0,
-                clearcoatRoughness: 0.1,
-                wireframe: true
-            });
-            torusKnot = new THREE.Mesh(knotGeometry, knotMaterial);
-            scene.add(torusKnot);
-
-            // --- OBJECTS: Background Particles ---
-            const particlesGeometry = new THREE.BufferGeometry();
-            const particlesCount = 2000;
-            const posArray = new Float32Array(particlesCount * 3);
-
-            for(let i = 0; i < particlesCount * 3; i++) {
-                posArray[i] = (Math.random() - 0.5) * 100;
-            }
-
-            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-            const particlesMaterial = new THREE.PointsMaterial({
-                size: 0.05,
-                color: 0xffffff,
-                transparent: true,
-                opacity: 0.8
-            });
-            particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-            scene.add(particlesMesh);
-
-            // --- LIGHTING ---
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-            scene.add(ambientLight);
-
-            const coloredLight = new THREE.PointLight(0x00ff88, 2);
-            coloredLight.position.set(-5, -5, 5);
-            scene.add(coloredLight);
-
-            // --- INITIAL POSITIONING ---
-            camera.position.z = 30;
-            torusKnot.position.set(15, 0, 0);
-
-            // --- MOUSE INTERACTION STATE ---
-            const handleMouseMove = (event) => {
-                mouseX = (event.clientX - window.innerWidth / 2);
-                mouseY = (event.clientY - window.innerHeight / 2);
-            };
-            document.addEventListener('mousemove', handleMouseMove);
-            
-            // --- SCROLL ANIMATION (GSAP) ---
-            const indigoColor = new THREE.Color(0x4f46e5); 
-            const neonGreenColor = new THREE.Color(0x00ff88); 
-            const purpleColor = new THREE.Color(0xa855f7); // Color for Experience section
-
-            if (window.gsap && window.ScrollTrigger) {
-                gsap.registerPlugin(ScrollTrigger);
-                
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: "body",
-                        start: "top top",
-                        end: "bottom bottom",
-                        scrub: 1,
-                    }
-                });
-
-                // SECTION 1: HOME -> ABOUT
-                tl.to(torusKnot.position, { x: -15, y: 0, z: 0, duration: 1 }, 0); 
-                tl.to(knotMaterial.color, {
-                    r: indigoColor.r, 
-                    g: indigoColor.g, 
-                    b: indigoColor.b,
-                    duration: 1,
-                    onUpdate: () => knotMaterial.needsUpdate = true,
-                }, 0);
-
-                // SECTION 2: ABOUT -> PROJECTS
-                tl.to(torusKnot.position, { x: 0, y: 0, z: -20, duration: 1 }, 1);
-                tl.to(torusKnot.rotation, { x: Math.PI * 2, y: Math.PI * 2, duration: 1 }, 1);
-                tl.to(knotMaterial.color, {
-                    r: neonGreenColor.r, 
-                    g: neonGreenColor.g, 
-                    b: neonGreenColor.b,
-                    duration: 1,
-                    onUpdate: () => knotMaterial.needsUpdate = true,
-                }, 1);
-
-                // SECTION 3: PROJECTS -> EXPERIENCE (New section at index 2)
-                // Move object to the right and change color to Purple
-                tl.to(torusKnot.position, { x: 12, y: 4, z: -10, duration: 1 }, 2);
-                tl.to(torusKnot.rotation, { x: Math.PI, y: Math.PI * 0.5, duration: 1 }, 2); 
-                tl.to(knotMaterial.color, {
-                    r: purpleColor.r, 
-                    g: purpleColor.g, 
-                    b: purpleColor.b,
-                    duration: 1,
-                    onUpdate: () => knotMaterial.needsUpdate = true,
-                }, 2);
-
-                // SECTION 4: EXPERIENCE -> CONTACT
-                // Shrink and center for the final contact section (index 3)
-                tl.to(torusKnot.scale, { x: 0.5, y: 0.5, z: 0.5, duration: 1 }, 3);
-                tl.to(torusKnot.position, { x: 0, y: 0, z: 10, duration: 1 }, 3);
-            }
-
-            // --- ANIMATION LOOP ---
-            const clock = new THREE.Clock();
-
-            const tick = () => {
-                const elapsedTime = clock.getElapsedTime();
-
-                // Smooth mouse movement for parallax effect
-                targetX = mouseX * 0.001;
-                targetY = mouseY * 0.001;
-
-                // Auto rotation (small constant rotation)
-                torusKnot.rotation.z += 0.005;
-
-                // Interactive rotation smoothing
-                torusKnot.rotation.y += 0.05 * (targetX - torusKnot.rotation.y);
-                torusKnot.rotation.x += 0.05 * (targetY - torusKnot.rotation.x);
-
-                // Particles rotation
-                particlesMesh.rotation.y = -elapsedTime * 0.02;
-                particlesMesh.rotation.x = elapsedTime * 0.01;
-
-                // Render
-                renderer.render(scene, camera);
-                frameId = window.requestAnimationFrame(tick);
-            };
-
-            // Start animation and hide loader
-            tick();
-            loader.style.opacity = '0';
-            setTimeout(() => loader.style.display = 'none', 500);
-        };
-
-        // ----------------------------------------------------------------------
-        // SMOOTH SCROLL HANDLER (Generalized for all #links)
-        // ----------------------------------------------------------------------
-
-        const handleSmoothScroll = (event) => {
-            event.preventDefault(); // Stop default jump behavior
-            const targetId = event.currentTarget.getAttribute('href').substring(1);
-            const targetElement = document.getElementById(targetId);
-            
-            if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start' // Scroll to the top of the section
-                });
-            }
-
-            // Check if the link is inside the mobile menu and close it
-            if (event.currentTarget.closest('#mobile-menu')) {
-                 // Close the menu slightly delayed for smoother experience
-                 setTimeout(() => {
-                    if (isMenuOpen) toggleMobileMenu();
-                 }, 300);
-            }
-        };
-
-        // ----------------------------------------------------------------------
-        // MOBILE MENU TOGGLE
-        // ----------------------------------------------------------------------
-
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        let isMenuOpen = false;
-
-        const renderMenuIcon = () => {
-            mobileMenuButton.innerHTML = isMenuOpen 
-                ? '<i data-lucide="x" class="w-6 h-6"></i>' 
-                : '<i data-lucide="menu" class="w-6 h-6"></i>';
-            lucide.createIcons(); // Re-render icons after changing innerHTML
-        };
-
-        const toggleMobileMenu = () => {
-            isMenuOpen = !isMenuOpen;
-            renderMenuIcon();
-
-            if (isMenuOpen) {
-                mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
-                mobileMenu.style.opacity = '1';
-                mobileMenu.style.paddingTop = '0.5rem';
-                mobileMenu.style.paddingBottom = '0.5rem';
-            } else {
-                mobileMenu.style.maxHeight = '0';
-                mobileMenu.style.opacity = '0';
-                mobileMenu.style.paddingTop = '0';
-                mobileMenu.style.paddingBottom = '0';
-            }
-        };
-
-        mobileMenuButton.addEventListener('click', toggleMobileMenu);
-        
-        // Removed the old mobile menu closing loop, replaced by the logic in handleSmoothScroll
-
-        // ----------------------------------------------------------------------
-        // INITIALIZATION
-        // ----------------------------------------------------------------------
-
-        window.onload = function () {
-            // Ensure icons are rendered for the initial state
-            renderMenuIcon();
-            
-            // ATTACH GENERIC SMOOTH SCROLL HANDLER TO ALL INTERNAL LINKS
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', handleSmoothScroll);
-            });
-            
-            // Start the 3D experience
-            initThree();
-        }
-        
-        // Cleanup function for when the canvas is closed (optional but good practice)
-        window.onbeforeunload = function() {
-            window.cancelAnimationFrame(frameId);
-            window.removeEventListener('resize', setRendererSize);
-            document.removeEventListener('mousemove', handleMouseMove);
-            if (window.ScrollTrigger) {
-                window.ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-            }
-            if (renderer) renderer.dispose();
-            if (scene) {
-                scene.traverse(obj => {
-                    if (obj.geometry) obj.geometry.dispose();
-                    if (obj.material) {
-                        if (Array.isArray(obj.material)) {
-                            obj.material.forEach(m => m.dispose());
-                        } else {
-                            obj.material.dispose();
-                        }
-                    }
-                });
-            }
-        };
-    </script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
+
 </html>
