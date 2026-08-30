@@ -368,6 +368,56 @@
             font-size: 2rem
         }
 
+        .role-progression {
+            margin: 25px 0 18px;
+            padding-left: 20px;
+            border-left: 1px solid var(--line)
+        }
+
+        .role-title {
+            position: relative;
+            padding: 0 0 22px
+        }
+
+        .role-title:last-child {
+            padding-bottom: 0
+        }
+
+        .role-title::before {
+            content: "";
+            position: absolute;
+            left: -25px;
+            top: 4px;
+            width: 9px;
+            height: 9px;
+            border: 1px solid var(--ink);
+            border-radius: 50%;
+            background: var(--paper)
+        }
+
+        .role-title.current::before {
+            background: var(--acid)
+        }
+
+        .role-title .label {
+            font: 500 .65rem "DM Mono", monospace;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .role-title-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .role-title h3 {
+            margin: 0;
+            font-size: 1.45rem
+        }
+
         .role ul {
             margin: 0;
             padding-left: 19px;
@@ -537,7 +587,7 @@
                         <span>↗</span></a></div>
             </div>
             <aside class="hero-aside">
-                <div class="availability"><span>Currently</span><b>Software Engineer<br>Indithrive Infratech</b></div>
+                <div class="availability"><span>Currently</span><b>Senior Software Engineer<br>Indithrive Infratech Pvt Ltd</b></div>
             </aside>
         </div>
         <div class="ticker">
@@ -614,14 +664,25 @@
                     <article class="role">
                         <div class="role-meta"><span>Indithrive Infratech Pvt. Ltd. · Bengaluru</span><span>Aug 2025 —
                                 Present</span></div>
-                        <h3>Software Engineer</h3>
-                        <ul>
-                            <li>Building and maintaining a full-stack Laravel application, working across backend logic and front-end integration with a focus on performance and reliability</li>
-                            <li>Designing and operating a fully AWS-managed CI/CD pipeline to automate deployment workflows.</li>
-                            <li>Setting up and maintaining an AWS-hosted server environment to ensure secure, stable, and scalable application delivery.</li>
-                            <li>Testing and debugging web and mobile applications to ensure consistent functionality across platforms.</li>
-                            <li>Collaborating with cross-functional teams to deliver maintainable, high-quality software solutions.</li>
-                        </ul>
+                        <div class="role-progression">
+                            <div class="role-title current">
+                                <div class="role-title-head">
+                                    <h3>Senior Software Engineer</h3><span class="label">Aug 2026 – Present</span>
+                                </div>
+                            </div>
+                            <div class="role-title">
+                                <div class="role-title-head">
+                                    <h3>Software Engineer</h3><span class="label">Aug 2025 – July 2026</span>
+                                </div>
+                            </div>
+                            <ul>
+                                <li>Building and maintaining a full-stack Laravel application, working across backend logic and front-end integration with a focus on performance and reliability</li>
+                                <li>Designing and operating a fully AWS-managed CI/CD pipeline to automate deployment workflows.</li>
+                                <li>Setting up and maintaining an AWS-hosted server environment to ensure secure, stable, and scalable application delivery.</li>
+                                <li>Testing and debugging web and mobile applications to ensure consistent functionality across platforms.</li>
+                                <li>Collaborating with cross-functional teams to deliver maintainable, high-quality software solutions.</li>
+                            </ul>
+                        </div>
                     </article>
                 </div>
             </div>
