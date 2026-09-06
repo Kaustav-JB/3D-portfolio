@@ -12,11 +12,48 @@ export function ChatWidget() {
   const [quota, setQuota] = useState(null)
   const inputRef = useRef(null)
   const logRef = useRef(null)
+  const panelRef = useRef(null)
 
   const outOfMessages = quota?.remaining === 0
 
   useEffect(() => {
     if (open) inputRef.current?.focus()
+  }, [open])
+
+  // The mobile keyboard shrinks the visual viewport but not the layout viewport, so a
+  // full-screen fixed panel would keep its height and leave dead space. Track it manually.
+  useEffect(() => {
+    const viewport = window.visualViewport
+    if (!open || !viewport) return
+    if (!window.matchMedia('(max-width: 759px)').matches) return
+
+    function syncToViewport() {
+      const panel = panelRef.current
+      if (!panel) return
+      panel.style.height = `${viewport.height}px`
+      panel.style.top = `${viewport.offsetTop}px`
+      panel.classList.toggle('compact', viewport.height < 480)
+      if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight
+    }
+
+    syncToViewport()
+    viewport.addEventListener('resize', syncToViewport)
+    viewport.addEventListener('scroll', syncToViewport)
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      viewport.removeEventListener('resize', syncToViewport)
+      viewport.removeEventListener('scroll', syncToViewport)
+      document.body.style.overflow = previousOverflow
+      const panel = panelRef.current
+      if (panel) {
+        panel.style.height = ''
+        panel.style.top = ''
+        panel.classList.remove('compact')
+      }
+    }
   }, [open])
 
   useEffect(() => {
@@ -99,7 +136,12 @@ export function ChatWidget() {
       </button>
 
       {open && (
-        <div className="chat-panel" role="dialog" aria-label="Chat with Kazaq, Kaustav's AI">
+        <div
+          ref={panelRef}
+          className="chat-panel"
+          role="dialog"
+          aria-label="Chat with Kazaq, Kaustav's AI"
+        >
           <div className="chat-panel-head">
             <div className="chat-panel-title">
               <span className="chat-avatar" aria-hidden="true">K</span>

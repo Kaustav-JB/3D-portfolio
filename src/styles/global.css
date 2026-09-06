@@ -834,9 +834,13 @@ h3 {
   border-color: var(--card);
 }
 
+/* top/height (not inset:0) so ChatWidget can track the mobile keyboard via visualViewport. */
 .chat-panel {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
   z-index: 30;
   background: var(--paper);
   display: flex;
@@ -899,13 +903,31 @@ h3 {
   font-size: 1rem;
 }
 
+/* min-height:0 lets this shrink inside the flex column instead of pushing the input off-screen. */
 .chat-log {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* Keyboard up on a short screen — reclaim the space the header chrome was using. */
+.chat-panel.compact .chat-panel-head {
+  padding: 8px 12px;
+}
+
+.chat-panel.compact .chat-panel-subtitle,
+.chat-panel.compact .chat-hint {
+  display: none;
+}
+
+.chat-panel.compact .chat-log {
+  padding: 12px;
 }
 
 .chat-row {
@@ -995,20 +1017,23 @@ h3 {
 }
 
 .chat-input-row {
+  flex: none;
   display: flex;
   gap: 8px;
   padding: 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   background: var(--card);
 }
 
+/* 16px keeps iOS Safari from auto-zooming the page when the field takes focus. */
 .chat-input-row input {
   flex: 1;
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--line);
   background: var(--paper);
-  font: 500 0.9rem Manrope, sans-serif;
+  font: 500 16px Manrope, sans-serif;
 }
 
 .chat-input-row input:focus {
@@ -1329,5 +1354,13 @@ h3 {
     width: 380px;
     height: 560px;
     box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .chat-input-row {
+    padding-bottom: 12px;
+  }
+
+  .chat-input-row input {
+    font-size: 0.9rem;
   }
 }
