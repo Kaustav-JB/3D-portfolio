@@ -5,6 +5,7 @@ Personal portfolio for Kaustav J. Bora, Software Engineer.
 ## Stack
 
 - React + Vite (JavaScript, no TypeScript)
+- Playable Tetris in the hero aside (`TetrisScene.jsx`) — real game loop, keyboard-scoped controls, high score in `localStorage`. Desktop only: it never mounts below 760px
 - GitHub contribution calendar (current year) via `api/github-contributions.js`, a Vercel function that queries the GitHub GraphQL API (needs a token — the REST API has no public "contributions" endpoint)
 - Contact form: React form → Vercel Serverless Function (`api/contact.js`) → [Resend](https://resend.com), with a honeypot field for spam
 - AI persona chatbot ("Kazaq"): chat widget → Vercel Serverless Function (`api/chat.js`) → Google Gemini, grounded in `src/content/profile.js` (the same file that feeds the Experience/Projects/Toolkit sections, so there's one source of truth)
@@ -47,7 +48,7 @@ index.html                 Vite entry
 src/
   main.jsx, App.jsx
   content/profile.js       Bio, experience, projects, skills — used by both the UI and the chatbot's system prompt
-  components/               One component per section (Hero, ProjectGrid, GitHubStats, Experience, Toolkit, Contact, ChatWidget, Footer, Header, Ticker)
+  components/               One component per section (Hero, TetrisScene, ProjectGrid, GitHubStats, Experience, Toolkit, Contact, ChatWidget, Footer, Header, Ticker)
   hooks/                     useGithubContributions
   styles/global.css          Mobile-first, ports the original neubrutalist design tokens (--ink/--paper/--acid/--orange/--line)
 api/

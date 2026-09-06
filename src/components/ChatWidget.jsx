@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile } from '../content/profile'
 
 const MAX_HISTORY_SENT = 12
 const MAX_MESSAGE_LENGTH = 500
